@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InspireQuotes - Daily English Quotes</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#10b981',
+                        accent: '#f59e0b',
+                        light: '#f3f4f6',
+                        dark: '#1f2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Georgia', 'serif'],
+                        display: ['Playfair Display', 'serif']
+                    },
+                    boxShadow: {
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                        'card-hover': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            }
+            .card-transition {
+                transition: all 0.3s ease;
+            }
+            .glass-effect {
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+            }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5c5c5;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a0a0a0;
+        }
+        
+        /* Quote animation */
+        .quote-appear {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Heart animation for favorites */
+        .heart-animation {
+            animation: heartbeat 0.3s ease-in-out;
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header with navigation -->
+    <header class="relative">
+        <div class="w-full h-64 bg-cover bg-center" style="background-image: url('https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/2b63b4c54b2c4c08b045d6af65882695~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=202604182149591980A76B8B55D8D7E16C&rrcfp=f06b921b&x-expires=1779112232&x-signature=wvU0P%2FFQImoyZLgeDbgJYwcHWak%3D');">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-500/70 to-transparent"></div>
+            <div class="container mx-auto px-4 h-full flex flex-col justify-center relative z-10">
+                <h1 class="text-4xl md:text-5xl font-bold text-white font-display text-shadow" data-aos="fade-right">
+                    InspireQuotes
+                </h1>
+                <p class="text-xl text-white mt-2 max-w-md" data-aos="fade-right" data-aos-delay="100">
+                    Discover daily English quotes to inspire, motivate, and enrich your language journey
+                </p>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <nav class="bg-white shadow-md sticky top-0 z-50">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center py-4">
+                    <div class="flex items-center space-x-4">
+                        <a href="#" class="text-primary font-bold text-xl font-display">InspireQuotes</a>
+                    </div>
+                    
+                    <!-- Desktop Navigation -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#" class="text-gray-700 hover:text-primary transition-colors font-medium nav-link active" data-section="daily">Daily Quotes</a>
+                        <a href="#" class="text-gray-700 hover:text-primary transition-colors font-medium nav-link" data-section="categories">Categories</a>
+                        <a href="#" class="text-gray-700 hover:text-primary transition-colors font-medium nav-link" data-section="favorites">Favorites</a>
+                        <a href="#" class="text-gray-700 hover:text-primary transition-colors font-medium nav-link" data-section="about">About</a>
+                    </div>
+                    
+                    <!-- Mobile Navigation Button -->
+                    <div class="md:hidden">
+                        <button id="mobile-menu-button" class="text-gray-700 hover:text-primary focus:outline-none">
+                            <i class="fa fa-bars text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mobile Navigation Menu -->
+                <div id="mobile-menu" class="md:hidden hidden pb-4">
+                    <a href="#" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium mobile-nav-link" data-section="daily">Daily Quotes</a>
+                    <a href="#" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium mobile-nav-link" data-section="categories">Categories</a>
+                    <a href="#" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium mobile-nav-link" data-section="favorites">Favorites</a>
+                    <a href="#" class="block py-2 text-gray-700 hover:text-primary transition-colors font-medium mobile-nav-link" data-section="about">About</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Search Bar -->
+        <div class="mb-8" data-aos="fade-up">
+            <div class="relative max-w-2xl mx-auto">
+                <input type="text" id="search-input" placeholder="Search quotes by keyword, author, or tag..." 
+                       class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent shadow-sm">
+                <button id="search-button" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-primary hover:text-primary/80">
+                    <i class="fa fa-search text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Content Sections -->
+        <div class="content-sections">
+            <!-- Daily Quotes Section -->
+            <section id="daily-section" class="section active">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Daily Featured Quotes</h2>
+                    <p class="text-gray-600 mb-6">Discover our handpicked selection of inspiring quotes for today. Refresh daily for new content!</p>
+                    
+                    <!-- Quote of the Day -->
+                    <div class="bg-white rounded-xl shadow-card p-6 mb-8 card-transition hover:shadow-card-hover" data-aos="fade-up">
+                        <div class="flex items-start">
+                            <div class="text-4xl text-primary opacity-30 mr-4">
+                                <i class="fa fa-quote-left"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p id="quote-of-day" class="text-gray-700 text-lg md:text-xl italic mb-4">
+                                    The future belongs to those who believe in the beauty of their dreams.
+                                </p>
+                                <p id="author-of-day" class="text-right text-gray-500 font-medium">
+                                    — Eleanor Roosevelt
+                                </p>
+                                <div class="mt-4 flex justify-between items-center pt-4 border-t border-gray-100">
+                                    <div class="flex space-x-2">
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-medium">Inspiration</span>
+                                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium">Dreams</span>
+                                    </div>
+                                    <button class="favorite-btn text-gray-400 hover:text-red-500 transition-colors" data-id="quote1">
+                                        <i class="fa fa-heart-o text-xl"></i>
+                                    </button>
+                                </div>
+                                <div class="mt-4 pt-4 border-t border-gray-100">
+                                    <h4 class="font-medium text-gray-700 mb-2">Translation & Explanation</h4>
+                                    <p class="text-gray-600">
+                                        <span class="font-medium">Translation:</span> 未来属于那些相信梦想之美的人。
+                                    </p>
+                                    <p class="text-gray-600 mt-2">
+                                        <span class="font-medium">Explanation:</span> This quote emphasizes the power of belief in one's dreams. Those who have faith in their aspirations and work towards them are the ones who shape the future.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- More Daily Quotes -->
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">More Inspiring Quotes</h3>
+                    <div id="daily-quotes-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Quotes will be dynamically inserted here -->
+                    </div>
+                    
+                    <!-- Load More Button -->
+                    <div class="text-center mt-8">
+                        <button id="load-more-daily" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors shadow-sm">
+                            Load More Quotes
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Categories Section -->
+            <section id="categories-section" class="section hidden">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Browse by Category</h2>
+                    <p class="text-gray-600 mb-6">Explore our collection of quotes organized by themes and topics.</p>
+                    
+                    <!-- Categories Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Inspiration Category -->
+                        <div class="bg-white rounded-xl shadow-card overflow-hidden card-transition hover:shadow-card-hover" data-aos="fade-up" data-category="inspiration">
+                            <div class="h-40 bg-gradient-to-r from-blue-400 to-purple-500 flex items-center justify-center">
+                                <i class="fa fa-lightbulb-o text-5xl text-white"></i>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Inspiration</h3>
+                                <p class="text-gray-600 mb-4">Quotes that ignite your passion and creativity</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-500">120 quotes</span>
+                                    <button class="category-btn px-4 py-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors">
+                                        Explore
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Love & Friendship Category -->
+                        <div class="bg-white rounded-xl shadow-card overflow-hidden card-transition hover:shadow-card-hover" data-aos="fade-up" data-aos-delay="100" data-category="love-friendship">
+                            <div class="h-40 bg-gradient-to-r from-red-400 to-pink-500 flex items-center justify-center">
+                                <i class="fa fa-heart text-5xl text-white"></i>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Love & Friendship</h3>
+                                <p class="text-gray-600 mb-4">Quotes about relationships, love, and friendship</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-500">95 quotes</span>
+                                    <button class="category-btn px-4 py-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors">
+                                        Explore
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Success & Motivation Category -->
+                        <div class="bg-white rounded-xl shadow-card overflow-hidden card-transition hover:shadow-card-hover" data-aos="fade-up" data-aos-delay="200" data-category="success">
+                            <div class="h-40 bg-gradient-to-r from-green-400 to-teal-500 flex items-center justify-center">
+                                <i class="fa fa-trophy text-5xl text-white"></i>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Success & Motivation</h3>
+                                <p class="text-gray-600 mb-4">Quotes to drive you towards your goals</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-500">110 quotes</span>
+                                    <button class="category-btn px-4 py-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors">
+                                        Explore
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Life & Wisdom Category -->
+                        <div class="bg-white rounded-xl shadow-card overflow-hidden card-transition hover:shadow-card-hover" data-aos="fade-up" data-category="wisdom">
+                            <div class="h-40 bg-gradient-to-r from-amber-400 to-yellow-500 flex items-center justify-center">
+                                <i class="fa fa-book text-5xl text-white"></i>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Life & Wisdom</h3>
+                                <p class="text-gray-600 mb-4">Thoughtful quotes about life's journey</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-500">85 quotes</span>
+                                    <button class="category-btn px-4 py-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors">
+                                        Explore
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Work & Career Category -->
+                        <div class="bg-white rounded-xl shadow-card overflow-hidden card-transition hover:shadow-card-hover" data-aos="fade-up" data-aos-delay="100" data-category="work">
+                            <div class="h-40 bg-gradient-to-r from-indigo-400 to-blue-500 flex items-center justify-center">
+                                <i class="fa fa-briefcase text-5xl text-white"></i>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Work & Career</h3>
+                                <p class="text-gray-600 mb-4">Quotes for professional growth and success</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-500">75 quotes</span>
+                                    <button class="category-btn px-4 py-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors">
+                                        Explore
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Learning & Education Category -->
+                        <div class="bg-white rounded-xl shadow-card overflow-hidden card-transition hover:shadow-card-hover" data-aos="fade-up" data-aos-delay="200" data-category="learning">
+                            <div class="h-40 bg-gradient-to-r from-purple-400 to-indigo-500 flex items-center justify-center">
+                                <i class="fa fa-graduation-cap text-5xl text-white"></i>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Learning & Education</h3>
+                                <p class="text-gray-600 mb-4">Quotes about the joy and importance of learning</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-500">65 quotes</span>
+                                    <button class="category-btn px-4 py-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors">
+                                        Explore
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category Quotes Display -->
+                <div id="category-quotes-container" class="mt-12 hidden">
+                    <div class="flex items-center mb-6">
+                        <button id="back-to-categories" class="flex items-center text-primary hover:text-primary/80 mr-4">
+                            <i class="fa fa-arrow-left mr-2"></i> Back to Categories
+                        </button>
+                        <h3 id="current-category-title" class="text-2xl font-bold text-gray-800">Inspiration Quotes</h3>
+                    </div>
+                    <div id="category-quotes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Category quotes will be dynamically inserted here -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Favorites Section -->
+            <section id="favorites-section" class="section hidden">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Your Favorite Quotes</h2>
+                    <p class="text-gray-600 mb-6">Manage and review the quotes you've saved for future reference.</p>
+                    
+                    <!-- Favorites Container -->
+                    <div id="favorites-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Favorites will be dynamically inserted here -->
+                        <div id="no-favorites-message" class="col-span-full text-center py-12">
+                            <div class="text-gray-400 mb-4">
+                                <i class="fa fa-heart-o text-5xl"></i>
+                            </div>
+                            <h3 class="text-xl font-medium text-gray-700 mb-2">No favorites yet</h3>
+                            <p class="text-gray-500 mb-6">Start exploring quotes and click the heart icon to save your favorites</p>
+                            <a href="#" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors shadow-sm nav-link" data-section="daily">
+                                Explore Quotes
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Export Options -->
+                    <div id="export-options" class="mt-8 hidden">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Export Your Favorites</h3>
+                        <div class="bg-white rounded-xl shadow-card p-6">
+                            <p class="text-gray-600 mb-4">Download your favorite quotes in various formats for personal use.</p>
+                            <div class="flex flex-wrap gap-4">
+                                <button id="export-text" class="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors flex items-center">
+                                    <i class="fa fa-file-text-o mr-2"></i> Text File (.txt)
+                                </button>
+                                <button id="export-csv" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-500 transition-colors flex items-center">
+                                    <i class="fa fa-file-excel-o mr-2"></i> CSV File (.csv)
+                                </button>
+                                <button id="export-pdf" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-500 transition-colors flex items-center">
+                                    <i class="fa fa-file-pdf-o mr-2"></i> PDF File (.pdf)
+                                </button>
+                                <button id="share-quotes" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-500 transition-colors flex items-center">
+                                    <i class="fa fa-share-alt mr-2"></i> Share Quotes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- About Section -->
+            <section id="about-section" class="section hidden">
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">About InspireQuotes</h2>
+                    
+                    <div class="bg-white rounded-xl shadow-card p-6 mb-6" data-aos="fade-up">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Our Mission</h3>
+                        <p class="text-gray-600 mb-4">
+                            InspireQuotes is dedicated to providing a curated collection of English quotes to help language learners,
+                            enthusiasts, and anyone seeking inspiration to improve their vocabulary, comprehension, and appreciation
+                            of the English language.
+                        </p>
+                        <p class="text-gray-600">
+                            Each quote is carefully selected to offer not just linguistic value, but also wisdom, motivation,
+                            and insight into different aspects of life and human experience.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-card p-6 mb-6" data-aos="fade-up" data-aos-delay="100">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">How to Use This Website</h3>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span><strong>Daily Quotes:</strong> Visit regularly for fresh, handpicked quotes to expand your vocabulary and thinking.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span><strong>Browse Categories:</strong> Explore quotes organized by themes like inspiration, love, success, and more.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span><strong>Search:</strong> Use keywords to find quotes related to specific topics or authors.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span><strong>Favorites:</strong> Save quotes you love by clicking the heart icon and access them anytime.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span><strong>Export & Share:</strong> Download your favorite quotes or share them with friends and colleagues.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-card p-6" data-aos="fade-up" data-aos-delay="200">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">For Language Learners</h3>
+                        <p class="text-gray-600 mb-4">
+                            InspireQuotes is especially valuable for English language learners. Each quote includes:
+                        </p>
+                        <ul class="space-y-2 text-gray-600 mb-4">
+                            <li class="flex items-start">
+                                <i class="fa fa-star text-accent mt-1 mr-3"></i>
+                                <span>Accurate translations to help with comprehension</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-star text-accent mt-1 mr-3"></i>
+                                <span>Explanations of cultural context and idiomatic expressions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-star text-accent mt-1 mr-3"></i>
+                                <span>Related vocabulary and usage examples</span>
+                            </li>
+                        </ul>
+                        <p class="text-gray-600">
+                            By regularly engaging with these quotes, you'll improve your reading skills, expand your vocabulary,
+                            and gain insight into English expression and thought patterns.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Search Results Section -->
+            <section id="search-results-section" class="section hidden">
+                <div class="mb-6">
+                    <div class="flex items-center mb-6">
+                        <button id="back-from-search" class="flex items-center text-primary hover:text-primary/80 mr-4">
+                            <i class="fa fa-arrow-left mr-2"></i> Back to Quotes
+                        </button>
+                        <h2 class="text-2xl font-bold text-gray-800">Search Results</h2>
+                    </div>
+                    
+                    <div id="search-results-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Search results will be dynamically inserted here -->
+                    </div>
+                    
+                    <div id="no-search-results" class="col-span-full text-center py-12 hidden">
+                        <div class="text-gray-400 mb-4">
+                            <i class="fa fa-search text-5xl"></i>
+                        </div>
+                        <h3 class="text-xl font-medium text-gray-700 mb-2">No results found</h3>
+                        <p class="text-gray-500 mb-6">Try adjusting your search terms or browse by category</p>
+                        <button id="browse-categories-btn" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors shadow-sm">
+                            Browse Categories
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 font-display">InspireQuotes</h3>
+                    <p class="text-gray-300 mb-4">
+                        Your daily source of English quotes for inspiration, learning, and personal growth.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fa fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors nav-link" data-section="daily">Daily Quotes</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors nav-link" data-section="categories">Categories</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors nav-link" data-section="favorites">Favorites</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors nav-link" data-section="about">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Newsletter</h3>
+                    <p class="text-gray-300 mb-4">
+                        Subscribe to receive weekly quotes and language learning tips.
+                    </p>
+                    <form id="newsletter-form" class="flex">
+                        <input type="email" placeholder="Your email address" 
+                               class="px-4 py-2 rounded-l-lg focus:outline-none flex-1 text-gray-800">
+                        <button type="submit" class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-r-lg transition-colors">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 InspireQuotes. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Share Modal -->
+    <div id="share-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl p-6 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">Share Quote</h3>
+                <button id="close-share-modal" class="text-gray-400 hover:text-gray-600">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <div id="share-quote-content" class="mb-4">
+                <p class="text-gray-700 italic mb-2">"The future belongs to those who believe in the beauty of their dreams."</p>
+                <p class="text-right text-gray-500">— Eleanor Roosevelt</p>
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2">Share via:</label>
+                <div class="flex space-x-4">
+                    <button class="share-btn w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition-colors" data-platform="facebook">
+                        <i class="fa fa-facebook"></i>
+                    </button>
+                    <button class="share-btn w-10 h-10 rounded-full bg-blue-400 text-white flex items-center justify-center hover:bg-blue-500 transition-colors" data-platform="twitter">
+                        <i class="fa fa-twitter"></i>
+                    </button>
+                    <button class="share-btn w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center hover:bg-red-700 transition-colors" data-platform="pinterest">
+                        <i class="fa fa-pinterest"></i>
+                    </button>
+                    <button class="share-btn w-10 h-10 rounded-full bg-green-600 text-white flex items-center justify-center hover:bg-green-700 transition-colors" data-platform="whatsapp">
+                        <i class="fa fa-whatsapp"></i>
+                    </button>
+                    <button id="copy-link-btn" class="share-btn w-10 h-10 rounded-full bg-gray-600 text-white flex items-center justify-center hover:bg-gray-700 transition-colors">
+                        <i class="fa fa-link"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="copy-success" class="text-center text-green-600 font-medium hidden">
+                Link copied to clipboard!
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="success-toast" class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center">
+        <i class="fa fa-check-circle mr-2"></i>
+        <span id="toast-message">Quote added to favorites!</span>
+    </div>
+
+    <script>
+        // Initialize AOS animation library
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // Initialize the application
+            initApp();
+        });
+
+        // Application data and functionality
+        function initApp() {
+            // Sample quotes data
+            const quotesData = [
+                {
+                    id: 'quote1',
+                    text: 'The future belongs to those who believe in the beauty of their dreams.',
+                    author: 'Eleanor Roosevelt',
+                    translation: '未来属于那些相信梦想之美的人。',
+                    explanation: 'This quote emphasizes the power of belief in one\'s dreams. Those who have faith in their aspirations and work towards them are the ones who shape the future.',
+                    categories: ['inspiration', 'dreams', 'motivation'],
+                    tags: ['future', 'dreams', 'belief']
+                },
+                {
+                    id: 'quote2',
+                    text: 'Success is not final, failure is not fatal: it is the courage to continue that counts.',
+                    author: 'Winston Churchill',
+                    translation: '成功不是终点，失败也不致命：重要的是继续前进的勇气。',
+                    explanation: 'Churchill reminds us that neither success nor failure is permanent. What truly matters is having the courage to keep going despite setbacks.',
+                    categories: ['success', 'motivation', 'courage'],
+                    tags: ['success', 'failure', 'courage']
+                },
+                {
+                    id: 'quote3',
+                    text: 'The only way to do great work is to love what you do.',
+                    author: 'Steve Jobs',
+                    translation: '成就伟大工作的唯一方法是热爱你所做的事。',
+                    explanation: 'Jobs highlights the importance of passion in achieving excellence. When you love your work, it ceases to feel like work and becomes a source of fulfillment.',
+                    categories: ['work', 'passion', 'success'],
+                    tags: ['work', 'passion', 'success']
+                },
+                {
+                    id: 'quote4',
+                    text: 'Life is 10% what happens to us and 90% how we react to it.',
+                    author: 'Charles R. Swindoll',
+                    translation: '生活的10%是发生在我们身上的事，90%是我们对这些事的反应。',
+                    explanation: 'This quote emphasizes that while we can\'t control everything that happens to us, we can control our responses. Our attitude and reactions determine our experience of life.',
+                    categories: ['wisdom', 'life', 'attitude'],
+                    tags: ['life', 'attitude', 'reaction']
+                },
+                {
+                    id: 'quote5',
+                    text: 'A friend is someone who knows all about you and still loves you.',
+                    author: 'Elbert Hubbard',
+                    translation: '朋友是了解你的一切却仍然爱你的人。',
+                    explanation: 'Hubbard defines true friendship as unconditional acceptance. A real friend loves you despite your flaws and imperfections.',
+                    categories: ['love-friendship', 'relationships'],
+                    tags: ['friendship', 'love', 'acceptance']
+                },
+                {
+                    id: 'quote6',
+                    text: 'The more that you read, the more things you will know. The more that you learn, the more places you\'ll go.',
+                    author: 'Dr. Seuss',
+                    translation: '你读得越多，知道的事情就越多。你学得越多，去的地方就越多。',
+                    explanation: 'Dr. Seuss encourages a love of reading and learning, suggesting that knowledge opens doors to new experiences and opportunities.',
+                    categories: ['learning', 'education', 'knowledge'],
+                    tags: ['reading', 'learning', 'knowledge']
+                },
+                {
+                    id: 'quote7',
+                    text: 'Choose a job you love, and you will never have to work a day in your life.',
+                    author: 'Confucius',
+                    translation: '选择一份你热爱的工作，你将永远不必工作一天。',
+                    explanation: 'Confucius suggests that when you love your work, it doesn\'t feel like work at all. This ancient wisdom still resonates today in discussions about career fulfillment.',
+                    categories: ['work', 'career', 'passion'],
+                    tags: ['work', 'career', 'passion']
+                },
+                {
+                    id: 'quote8',
+                    text: 'Believe you can and you\'re halfway there.',
+                    author: 'Theodore Roosevelt',
+                    translation: '相信你能做到，你就已经成功了一半。',
+                    explanation: 'Roosevelt emphasizes the power of self-belief. Having confidence in your abilities is often the first and most important step toward achieving your goals.',
+                    categories: ['motivation', 'self-belief', 'success'],
+                    tags: ['belief', 'confidence', 'success']
+                },
+                {
+                    id: 'quote9',
+                    text: 'Love is friendship that has caught fire.',
+                    author: 'Ann Landers',
+                    translation: '爱情是点燃的友谊。',
+                    explanation: 'Landers beautifully describes how romantic love often grows from a foundation of friendship, with an added spark or passion.',
+                    categories: ['love-friendship', 'romance'],
+                    tags: ['love', 'friendship', 'romance']
+                },
+                {
+                    id: 'quote10',
+                    text: 'Education is the passport to the future, for tomorrow belongs to those who prepare for it today.',
+                    author: 'Malcolm X',
+                    translation: '教育是通往未来的护照，因为明天属于今天做好准备的人。',
+                    explanation: 'Malcolm X emphasizes the importance of education as preparation for the future. Those who invest in learning today will be better equipped for tomorrow\'s challenges.',
+                    categories: ['education', 'learning', 'future'],
+                    tags: ['education', 'preparation', 'future']
+                },
+                {
+                    id: 'quote11',
+                    text: 'Do not go where the path may lead, go instead where there is no path and leave a trail.',
+                    author: 'Ralph Waldo Emerson',
+                    translation: '不要走可能有路径的地方，相反，走到没有路径的地方并留下足迹。',
+                    explanation: 'Emerson encourages innovation and originality. Instead of following others, he suggests blazing your own trail and creating new paths for others to follow.',
+                    categories: ['inspiration', 'innovation', 'individuality'],
+                    tags: ['innovation', 'individuality', 'leadership']
+                },
+                {
+                    id: 'quote12',
+                    text: 'The best way to predict the future is to create it.',
+                    author: 'Abraham Lincoln',
+                    translation: '预测未来的最好方法是创造它。',
+                    explanation: 'Lincoln suggests that we shouldn\'t just wait for the future to happen, but should actively work to shape it according to our vision and goals.',
+                    categories: ['success', 'future', 'action'],
+                    tags: ['future', 'action', 'creation']
+                },
+                {
+                    id: 'quote13',
+                    text: 'Happiness is not something ready made. It comes from your own actions.',
+                    author: 'Dalai Lama',
+                    translation: '幸福不是现成的东西。它来自你自己的行动。',
+                    explanation: 'The Dalai Lama teaches that happiness is not something that happens to us, but something we create through our choices, actions, and attitudes.',
+                    categories: ['wisdom', 'happiness', 'life'],
+                    tags: ['happiness', 'actions', 'choices']
+                },
+                {
+                    id: 'quote14',
+                    text: 'The secret of getting ahead is getting started.',
+                    author: 'Mark Twain',
+                    translation: '取得进步的秘诀是开始行动。',
+                    explanation: 'Twain reminds us that the most difficult part of any journey is often taking the first step. Once you begin, momentum builds and progress becomes easier.',
+                    categories: ['success', 'motivation', 'action'],
+                    tags: ['action', 'beginning', 'progress']
+                },
+                {
+                    id: 'quote15',
+                    text: 'Don\'t watch the clock; do what it does. Keep going.',
+                    author: 'Sam Levenson',
+                    translation: '不要看时钟；做它做的事。继续前进。',
+                    explanation: 'Levenson encourages perseverance and focus. Instead of worrying about time passing, we should keep moving forward with our efforts and goals.',
+                    categories: ['motivation', 'perseverance', 'time'],
+                    tags: ['perseverance', 'determination', 'time']
+                },
+                {
+                    id: 'quote16',
+                    text: 'Friendship is the only cement that will ever hold the world together.',
+                    author: 'Woodrow Wilson',
+                    translation: '友谊是唯一能将世界凝聚在一起的水泥。',
+                    explanation: 'Wilson emphasizes the fundamental importance of friendship in creating connections between people and building a cohesive society.',
+                    categories: ['love-friendship', 'unity', 'relationships'],
+                    tags: ['friendship', 'unity', 'connection']
+                },
+                {
+                    id: 'quote17',
+                    text: 'Learning never exhausts the mind.',
+                    author: 'Leonardo da Vinci',
+                    translation: '学习永远不会耗尽心灵。',
+                    explanation: 'Da Vinci celebrates the limitless nature of learning. Unlike physical resources, the mind can continue to absorb knowledge without becoming depleted.',
+                    categories: ['learning', 'education', 'mind'],
+                    tags: ['learning', 'mind', 'knowledge']
+                },
+                {
+                    id: 'quote18',
+                    text: 'Success is walking from failure to failure with no loss of enthusiasm.',
+                    author: 'Winston Churchill',
+                    translation: '成功是从失败走向失败而不失去热情。',
+                    explanation: 'Churchill redefines success not as avoiding failure, but as persisting through failures with continued enthusiasm and determination.',
+                    categories: ['success', 'failure', 'perseverance'],
+                    tags: ['success', 'failure', 'enthusiasm']
+                },
+                {
+                    id: 'quote19',
+                    text: 'Two heads are better than one.',
+                    author: 'English Proverb',
+                    translation: '三个臭皮匠，顶个诸葛亮。',
+                    explanation: 'This ancient proverb suggests that collaboration and teamwork often lead to better ideas and solutions than individual effort alone.',
+                    categories: ['wisdom', 'teamwork', 'collaboration'],
+                    tags: ['teamwork', 'collaboration', 'wisdom']
+                },
+                {
+                    id: 'quote20',
+                    text: 'Time is money.',
+                    author: 'Benjamin Franklin',
+                    translation: '时间就是金钱。',
+                    explanation: 'Franklin reminds us that time is a valuable resource. Wasting time is equivalent to wasting opportunities to create value or earn money.',
+                    categories: ['wisdom', 'time', 'work'],
+                    tags: ['time', 'value', 'productivity']
+                },
+                {
+                    id: 'quote21',
+                    text: 'Where there is a will, there is a way.',
+                    author: 'English Proverb',
+                    translation: '有志者事竟成。',
+                    explanation: 'This classic proverb emphasizes that determination and resolve can overcome obstacles. When someone is truly committed to a goal, they will find a way to achieve it.',
+                    categories: ['motivation', 'determination', 'success'],
+                    tags: ['determination', 'willpower', 'success']
+                },
+                {
+                    id: 'quote22',
+                    text: 'Practice makes perfect.',
+                    author: 'English Proverb',
+                    translation: '熟能生巧。',
+                    explanation: 'This simple yet powerful proverb reminds us that skill and mastery come through repeated effort and practice, not just natural talent.',
+                    categories: ['learning', 'practice', 'skill'],
+                    tags: ['practice', 'perfection', 'skill']
+                },
+                {
+                    id: 'quote23',
+                    text: 'Knowledge is power.',
+                    author: 'Francis Bacon',
+                    translation: '知识就是力量。',
+                    explanation: 'Bacon asserts that knowledge gives us the ability to understand and influence the world around us. The more we know, the more capable we become.',
+                    categories: ['learning', 'knowledge', 'power'],
+                    tags: ['knowledge', 'power', 'education']
+                },
+                {
+                    id: 'quote24',
+                    text: 'A journey of a thousand miles begins with a single step.',
+                    author: 'Lao Tzu',
+                    translation: '千里之行，始于足下。',
+                    explanation: 'Lao Tzu reminds us that even the most ambitious goals begin with a single action. No matter how daunting a task may seem, starting with one small step is the way to begin.',
+                    categories: ['wisdom', 'journey', 'beginnings'],
+                    tags: ['journey', 'beginnings', 'perseverance']
+                },
+                {
+                    id: 'quote25',
+                    text: 'Actions speak louder than words.',
+                    author: 'English Proverb',
+                    translation: '行动胜于言语。',
+                    explanation: 'This proverb emphasizes that what people do is more important than what they say. Actions demonstrate true intentions and character more effectively than words alone.',
+                    categories: ['wisdom', 'action', 'character'],
+                    tags: ['actions', 'words', 'character']
+                }
+            ];
+            
+            // Categories data
+            const categoriesData = [
+                { id: 'inspiration', name: 'Inspiration', icon: 'fa-lightbulb-o', color: 'from-blue-400 to-purple-500' },
+                { id: 'love-friendship', name: 'Love & Friendship', icon: 'fa-heart', color: 'from-red-400 to-pink-500' },
+                { id: 'success', name: 'Success & Motivation', icon: 'fa-trophy', color: 'from-green-400 to-teal-500' },
+                { id: 'wisdom', name: 'Life & Wisdom', icon: 'fa-book', color: 'from-amber-400 to-yellow-500' },
+                { id: 'work', name: 'Work & Career', icon: 'fa-briefcase', color: 'from-indigo-400 to-blue-500' },
+                { id: 'learning', name: 'Learning & Education', icon: 'fa-graduation-cap', color: 'from-purple-400 to-indigo-500' }
+            ];
+            
+            // DOM Elements
+            const dailyQuotesContainer = document.getElementById('daily-quotes-container');
+            const loadMoreDailyBtn = document.getElementById('load-more-daily');
+            const categoryQuotesGrid = document.getElementById('category-quotes-grid');
+            const categoryQuotesContainer = document.getElementById('category-quotes-container');
+            const currentCategoryTitle = document.getElementById('current-category-title');
+            const backToCategoriesBtn = document.getElementById('back-to-categories');
+            const favoritesContainer = document.getElementById('favorites-container');
+            const noFavoritesMessage = document.getElementById('no-favorites-message');
+            const exportOptions = document.getElementById('export-options');
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-button');
+            const searchResultsContainer = document.getElementById('search-results-container');
+            const noSearchResults = document.getElementById('no-search-results');
+            const backFromSearchBtn = document.getElementById('back-from-search');
+            const browseCategoriesBtn = document.getElementById('browse-categories-btn');
+            const shareModal = document.getElementById('share-modal');
+            const closeShareModalBtn = document.getElementById('close-share-modal');
+            const shareQuoteContent = document.getElementById('share-quote-content');
+            const copyLinkBtn = document.getElementById('copy-link-btn');
+            const copySuccess = document.getElementById('copy-success');
+            const successToast = document.getElementById('success-toast');
+            const toastMessage = document.getElementById('toast-message');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const shareBtns = document.querySelectorAll('.share-btn');
+            const newsletterForm = document.getElementById('newsletter-form');
+            
+            // Application state
+            let currentPage = 1;
+            const quotesPerPage = 6;
+            let currentCategory = null;
+            let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+            let currentShareQuote = null;
+            
+            // Initialize the application
+            renderDailyQuotes();
+            setupEventListeners();
+            updateFavoritesUI();
+            
+            // Render daily quotes
+            function renderDailyQuotes() {
+                const startIndex = 0;
+                const endIndex = currentPage * quotesPerPage;
+                const quotesToShow = quotesData.slice(startIndex, endIndex);
+                
+                quotesToShow.forEach((quote, index) => {
+                    const quoteElement = createQuoteElement(quote);
+                    quoteElement.dataset.aos = 'fade-up';
+                    quoteElement.dataset.aosDelay = (index % 3) * 100;
+                    dailyQuotesContainer.appendChild(quoteElement);
+                });
+                
+                // Update load more button visibility
+                if (endIndex >= quotesData.length) {
+                    loadMoreDailyBtn.style.display = 'none';
+                } else {
+                    loadMoreDailyBtn.style.display = 'inline-block';
+                }
+            }
+            
+            // Create quote element
+            function createQuoteElement(quote) {
+                const isFavorite = favorites.some(fav => fav.id === quote.id);
+                const quoteElement = document.createElement('div');
+                quoteElement.className = 'bg-white rounded-xl shadow-card p-6 card-transition hover:shadow-card-hover';
+                quoteElement.dataset.id = quote.id;
+                
+                quoteElement.innerHTML = `
+                    <div class="flex items-start">
+                        <div class="text-3xl text-primary opacity-30 mr-4">
+                            <i class="fa fa-quote-left"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-gray-700 text-lg italic mb-4">
+                                ${quote.text}
+                            </p>
+                            <p class="text-right text-gray-500 font-medium mb-4">
+                                — ${quote.author}
+                            </p>
+                            <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                                <div class="flex flex-wrap gap-2">
+                                    ${quote.categories.slice(0, 2).map(category => {
+                                        const categoryData = categoriesData.find(cat => cat.id === category);
+                                        const bgColor = category === 'inspiration' ? 'bg-blue-100' : 
+                                                        category === 'love-friendship' ? 'bg-red-100' :
+                                                        category === 'success' ? 'bg-green-100' :
+                                                        category === 'wisdom' ? 'bg-amber-100' :
+                                                        category === 'work' ? 'bg-indigo-100' :
+                                                        'bg-purple-100';
+                                        const textColor = category === 'inspiration' ? 'text-blue-800' : 
+                                                        category === 'love-friendship' ? 'text-red-800' :
+                                                        category === 'success' ? 'text-green-800' :
+                                                        category === 'wisdom' ? 'text-amber-800' :
+                                                        category === 'work' ? 'text-indigo-800' :
+                                                        'text-purple-800';
+                                        
+                                        return `<span class="px-3 py-1 ${bgColor} ${textColor} rounded-full text-xs font-medium">
+                                            ${categoryData ? categoryData.name.split(' & ')[0] : category}
+                                        </span>`;
+                                    }).join('')}
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="share-quote-btn text-gray-400 hover:text-primary transition-colors" data-id="${quote.id}">
+                                        <i class="fa fa-share-alt"></i>
+                                    </button>
+                                    <button class="favorite-btn text-gray-400 hover:text-red-500 transition-colors ${isFavorite ? 'text-red-500' : ''}" data-id="${quote.id}">
+                                        <i class="fa ${isFavorite ? 'fa-heart' : 'fa-heart-o'}"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-gray-100 hidden quote-details">
+                                <h4 class="font-medium text-gray-700 mb-2">Translation & Explanation</h4>
+                                <p class="text-gray-600">
+                                    <span class="font-medium">Translation:</span> ${quote.translation}
+                                </p>
+                                <p class="text-gray-600 mt-2">
+                                    <span class="font-medium">Explanation:</span> ${quote.explanation}
+                                </p>
+                            </div>
+                            <button class="toggle-details mt-2 text-primary hover:text-primary/80 text-sm font-medium flex items-center">
+                                Read more <i class="fa fa-chevron-down ml-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                return quoteElement;
+            }
+            
+            // Render category quotes
+            function renderCategoryQuotes(categoryId) {
+                const categoryData = categoriesData.find(cat => cat.id === categoryId);
+                if (!categoryData) return;
+                
+                currentCategory = categoryId;
+                currentCategoryTitle.textContent = `${categoryData.name} Quotes`;
+                
+                const filteredQuotes = quotesData.filter(quote => 
+                    quote.categories.includes(categoryId)
+                );
+                
+                categoryQuotesGrid.innerHTML = '';
+                
+                filteredQuotes.forEach((quote, index) => {
+                    const quoteElement = createQuoteElement(quote);
+                    quoteElement.dataset.aos = 'fade-up';
+                    quoteElement.dataset.aosDelay = (index % 3) * 100;
+                    categoryQuotesGrid.appendChild(quoteElement);
+                });
+                
+                // Show category quotes container
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.add('hidden');
+                    section.classList.remove('active');
+                });
+                
+                document.getElementById('categories-section').classList.remove('hidden');
+                document.getElementById('categories-section').classList.add('active');
+                categoryQuotesContainer.classList.remove('hidden');
+            }
+            
+            // Render search results
+            function renderSearchResults(query) {
+                if (!query.trim()) return;
+                
+                const searchTerm = query.toLowerCase().trim();
+                
+                const searchResults = quotesData.filter(quote => 
+                    quote.text.toLowerCase().includes(searchTerm) ||
+                    quote.author.toLowerCase().includes(searchTerm) ||
+                    quote.tags.some(tag => tag.toLowerCase().includes(searchTerm)) ||
+                    quote.categories.some(category => {
+                        const categoryData = categoriesData.find(cat => cat.id === category);
+                        return categoryData && categoryData.name.toLowerCase().includes(searchTerm);
+                    })
+                );
+                
+                searchResultsContainer.innerHTML = '';
+                
+                if (searchResults.length === 0) {
+                    searchResultsContainer.classList.add('hidden');
+                    noSearchResults.classList.remove('hidden');
+                } else {
+                    searchResultsContainer.classList.remove('hidden');
+                    noSearchResults.classList.add('hidden');
+                    
+                    searchResults.forEach((quote, index) => {
+                        const quoteElement = createQuoteElement(quote);
+                        quoteElement.dataset.aos = 'fade-up';
+                        quoteElement.dataset.aosDelay = (index % 3) * 100;
+                        searchResultsContainer.appendChild(quoteElement);
+                    });
+                }
+                
+                // Show search results section
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.add('hidden');
+                    section.classList.remove('active');
+                });
+                
+                document.getElementById('search-results-section').classList.remove('hidden');
+                document.getElementById('search-results-section').classList.add('active');
+            }
+            
+            // Update favorites UI
+            function updateFavoritesUI() {
+                favoritesContainer.innerHTML = '';
+                
+                if (favorites.length === 0) {
+                    noFavoritesMessage.classList.remove('hidden');
+                    exportOptions.classList.add('hidden');
+                } else {
+                    noFavoritesMessage.classList.add('hidden');
+                    exportOptions.classList.remove('hidden');
+                    
+                    favorites.forEach((quote, index) => {
+                        const quoteElement = createQuoteElement(quote);
+                        quoteElement.dataset.aos = 'fade-up';
+                        quoteElement.dataset.aosDelay = (index % 3) * 100;
+                        favoritesContainer.appendChild(quoteElement);
+                    });
+                }
+            }
+            
+            // Toggle favorite status
+            function toggleFavorite(quoteId) {
+                const quote = quotesData.find(q => q.id === quoteId);
+                if (!quote) return;
+                
+                const favoriteIndex = favorites.findIndex(fav => fav.id === quoteId);
+                
+                if (favoriteIndex === -1) {
+                    // Add to favorites
+                    favorites.push(quote);
+                    showToast('Quote added to favorites!');
+                } else {
+                    // Remove from favorites
+                    favorites.splice(favoriteIndex, 1);
+                    showToast('Quote removed from favorites!');
+                }
+                
+                // Update local storage
+                localStorage.setItem('favorites', JSON.stringify(favorites));
+                
+                // Update UI
+                updateFavoritesUI();
+                
+                // Update favorite buttons in all sections
+                document.querySelectorAll(`.favorite-btn[data-id="${quoteId}"]`).forEach(btn => {
+                    const isFavorite = favorites.some(fav => fav.id === quoteId);
+                    btn.innerHTML = `<i class="fa ${isFavorite ? 'fa-heart' : 'fa-heart-o'}"></i>`;
+                    btn.classList.toggle('text-red-500', isFavorite);
+                    btn.classList.add('heart-animation');
+                    
+                    setTimeout(() => {
+                        btn.classList.remove('heart-animation');
+                    }, 300);
+                });
+            }
+            
+            // Show share modal
+            function showShareModal(quoteId) {
+                const quote = quotesData.find(q => q.id === quoteId);
+                if (!quote) return;
+                
+                currentShareQuote = quote;
+                
+                shareQuoteContent.innerHTML = `
+                    <p class="text-gray-700 italic mb-2">"${quote.text}"</p>
+                    <p class="text-right text-gray-500">— ${quote.author}</p>
+                `;
+                
+                shareModal.classList.remove('hidden');
+            }
+            
+            // Export favorites as text
+            function exportFavoritesAsText() {
+                if (favorites.length === 0) return;
+                
+                let textContent = 'My Favorite Quotes from InspireQuotes\n\n';
+                
+                favorites.forEach((quote, index) => {
+                    textContent += `${index + 1}. "${quote.text}"\n`;
+                    textContent += `   — ${quote.author}\n\n`;
+                });
+                
+                downloadFile(textContent, 'favorite_quotes.txt', 'text/plain');
+            }
+            
+            // Export favorites as CSV
+            function exportFavoritesAsCSV() {
+                if (favorites.length === 0) return;
+                
+                let csvContent = 'Quote,Author,Translation,Tags\n';
+                
+                favorites.forEach(quote => {
+                    const row = [
+                        `"${quote.text.replace(/"/g, '""')}"`,
+                        `"${quote.author.replace(/"/g, '""')}"`,
+                        `"${quote.translation.replace(/"/g, '""')}"`,
+                        `"${quote.tags.join(', ').replace(/"/g, '""')}"`
+                    ];
+                    csvContent += row.join(',') + '\n';
+                });
+                
+                downloadFile(csvContent, 'favorite_quotes.csv', 'text/csv');
+            }
+            
+            // Download file helper
+            function downloadFile(content, filename, contentType) {
+                const blob = new Blob([content], { type: contentType });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showToast(`Favorites exported as ${filename}!`);
+            }
+            
+            // Show toast notification
+            function showToast(message) {
+                toastMessage.textContent = message;
+                successToast.classList.remove('translate-y-20', 'opacity-0');
+                
+                setTimeout(() => {
+                    successToast.classList.add('translate-y-20', 'opacity-0');
+                }, 3000);
+            }
+            
+            // Setup event listeners
+            function setupEventListeners() {
+                // Load more daily quotes
+                loadMoreDailyBtn.addEventListener('click', function() {
+                    currentPage++;
+                    renderDailyQuotes();
+                });
+                
+                // Category buttons
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const categoryId = this.closest('[data-category]').dataset.category;
+                        renderCategoryQuotes(categoryId);
+                    });
+                });
+                
+                // Back to categories button
+                backToCategoriesBtn.addEventListener('click', function() {
+                    categoryQuotesContainer.classList.add('hidden');
+                    currentCategory = null;
+                });
+                
+                // Search functionality
+                searchButton.addEventListener('click', function() {
+                    const query = searchInput.value;
+                    renderSearchResults(query);
+                });
+                
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const query = searchInput.value;
+                        renderSearchResults(query);
+                    }
+                });
+                
+                // Back from search button
+                backFromSearchBtn.addEventListener('click', function() {
+                    document.querySelectorAll('.section').forEach(section => {
+                        section.classList.add('hidden');
+                        section.classList.remove('active');
+                    });
+                    
+                    document.getElementById('daily-section').classList.remove('hidden');
+                    document.getElementById('daily-section').classList.add('active');
+                });
+                
+                // Browse categories button
+                browseCategoriesBtn.addEventListener('click', function() {
+                    navigateToSection('categories');
+                });
+                
+                // Share modal
+                closeShareModalBtn.addEventListener('click', function() {
+                    shareModal.classList.add('hidden');
+                });
+                
+                // Copy link button
+                copyLinkBtn.addEventListener('click', function() {
+                    if (!currentShareQuote) return;
+                    
+                    const quoteText = encodeURIComponent(`"${currentShareQuote.text}" — ${currentShareQuote.author}`);
+                    const shareUrl = `${window.location.origin}${window.location.pathname}?quote=${quoteText}`;
+                    
+                    navigator.clipboard.writeText(shareUrl).then(() => {
+                        copySuccess.classList.remove('hidden');
+                        
+                        setTimeout(() => {
+                            copySuccess.classList.add('hidden');
+                        }, 2000);
+                    });
+                });
+                
+                // Share buttons
+                shareBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        if (!currentShareQuote) return;
+                        
+                        const platform = this.dataset.platform;
+                        const quoteText = encodeURIComponent(`"${currentShareQuote.text}" — ${currentShareQuote.author}`);
+                        const shareUrl = `${window.location.origin}${window.location.pathname}`;
+                        
+                        let shareLink = '';
+                        
+                        switch (platform) {
+                            case 'facebook':
+                                shareLink = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+                                break;
+                            case 'twitter':
+                                shareLink = `https://twitter.com/intent/tweet?text=${quoteText}&url=${encodeURIComponent(shareUrl)}`;
+                                break;
+                            case 'pinterest':
+                                shareLink = `https://pinterest.com/pin/create/button/?description=${quoteText}&url=${encodeURIComponent(shareUrl)}`;
+                                break;
+                            case 'whatsapp':
+                                shareLink = `https://wa.me/?text=${quoteText} ${encodeURIComponent(shareUrl)}`;
+                                break;
+                        }
+                        
+                        if (shareLink) {
+                            window.open(shareLink, '_blank');
+                        }
+                    });
+                });
+                
+                // Mobile menu toggle
+                mobileMenuButton.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                
+                // Navigation links
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const section = this.dataset.section;
+                        navigateToSection(section);
+                    });
+                });
+                
+                // Mobile navigation links
+                mobileNavLinks.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const section = this.dataset.section;
+                        navigateToSection(section);
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+                
+                // Newsletter form
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const emailInput = this.querySelector('input[type="email"]');
+                    const email = emailInput.value.trim();
+                    
+                    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                        showToast('Thank you for subscribing!');
+                        emailInput.value = '';
+                    } else {
+                        showToast('Please enter a valid email address.');
+                    }
+                });
+                
+                // Export buttons
+                document.getElementById('export-text').addEventListener('click', exportFavoritesAsText);
+                document.getElementById('export-csv').addEventListener('click', exportFavoritesAsCSV);
+                
+                // PDF export (simulated)
+                document.getElementById('export-pdf').addEventListener('click', function() {
+                    showToast('PDF export feature coming soon!');
+                });
+                
+                // Share quotes button
+                document.getElementById('share-quotes').addEventListener('click', function() {
+                    if (favorites.length > 0) {
+                        const randomQuote = favorites[Math.floor(Math.random() * favorites.length)];
+                        showShareModal(randomQuote.id);
+                    }
+                });
+                
+                // Dynamic event delegation for quote elements
+                document.addEventListener('click', function(e) {
+                    // Toggle quote details
+                    if (e.target.closest('.toggle-details')) {
+                        const toggleBtn = e.target.closest('.toggle-details');
+                        const quoteDetails = toggleBtn.previousElementSibling;
+                        const icon = toggleBtn.querySelector('i');
+                        
+                        quoteDetails.classList.toggle('hidden');
+                        icon.classList.toggle('rotate-180');
+                        toggleBtn.innerHTML = quoteDetails.classList.contains('hidden') 
+                            ? `Read more <i class="fa fa-chevron-down ml-1 transition-transform"></i>`
+                            : `Read less <i class="fa fa-chevron-up ml-1 transition-transform rotate-180"></i>`;
+                    }
+                    
+                    // Favorite button
+                    if (e.target.closest('.favorite-btn')) {
+                        const btn = e.target.closest('.favorite-btn');
+                        const quoteId = btn.dataset.id;
+                        toggleFavorite(quoteId);
+                    }
+                    
+                    // Share quote button
+                    if (e.target.closest('.share-quote-btn')) {
+                        const btn = e.target.closest('.share-quote-btn');
+                        const quoteId = btn.dataset.id;
+                        showShareModal(quoteId);
+                    }
+                });
+                
+                // Close share modal when clicking outside
+                shareModal.addEventListener('click', function(e) {
+                    if (e.target === shareModal) {
+                        shareModal.classList.add('hidden');
+                    }
+                });
+            }
+            
+            // Navigate to section
+            function navigateToSection(sectionId) {
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.add('hidden');
+                    section.classList.remove('active');
+                });
+                
+                document.getElementById(`${sectionId}-section`).classList.remove('hidden');
+                document.getElementById(`${sectionId}-section`).classList.add('active');
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.section === sectionId) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Scroll to top
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+                
+                // Special handling for categories section
+                if (sectionId === 'categories') {
+                    categoryQuotesContainer.classList.add('hidden');
+                    currentCategory = null;
+                }
+                
+                // Special handling for favorites section
+                if (sectionId === 'favorites') {
+                    updateFavoritesUI();
+                }
+            }
+            
+            // Add custom styles for active nav link
+            const style = document.createElement('style');
+            style.textContent = `
+                .nav-link.active {
+                    color: #3b82f6;
+                    position: relative;
+                }
+                .nav-link.active::after {
+                    content: '';
+                    position: absolute;
+                    bottom: -4px;
+                    left: 0;
+                    width: 100%;
+                    height: 2px;
+                    background-color: #3b82f6;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    </script>
+</body>
+</html>
